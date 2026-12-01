@@ -155,7 +155,7 @@ CATALOG_ENTRIES = [
     ('University of Michigan School of Nursing', ['Michigan', 'UMich'], 'BSN', 'Ann Arbor, MI', 'https://www.nursing.umich.edu', 'None listed (verify)', 2, 1, 'Typical deadline: Dec 1. Verify on portal.'),
     ('UNC School of Nursing', ['UNC', 'UNC Chapel Hill'], 'BSN', 'Chapel Hill, NC', 'https://www.nursing.unc.edu', 'TEAS', 2, 1, 'Typical deadline: February. Verify on portal.'),
     ('UT Austin School of Nursing', ['UT Austin', 'University of Texas'], 'BSN', 'Austin, TX', 'https://www.nursing.utexas.edu', 'TEAS', 2, 1, 'Typical deadline: December. Verify on portal.'),
-    ('Ohio State University College of Nursing', ['Ohio State', 'OSU'], 'BSN', 'Columbus, OH', 'https://www.nursing.osu.edu', 'TEAS', 2, 1, 'Typical deadline: November. Verify on portal.'),
+    ('Ohio State University College of Nursing', ['Ohio State', 'OSU'], 'BSN', 'Columbus, OH', 'https://nursing.osu.edu/', 'TEAS', 2, 1, 'Corrected: canonical site is nursing.osu.edu (the www.nursing.osu.edu variant 404s). Typical deadline: November. Verify on portal.'),
     ('Vanderbilt University School of Nursing', ['Vanderbilt'], 'MSN', 'Nashville, TN', 'https://www.nursing.vanderbilt.edu', 'None listed (verify)', 3, 1, 'Verify current deadline on portal.'),
     ('University of Pennsylvania School of Nursing', ['Penn Nursing', 'UPenn'], 'BSN', 'Philadelphia, PA', 'https://www.nursing.upenn.edu', 'None listed (verify)', 2, 1, 'Typical deadline: January. Verify on portal.'),
     ('Columbia University School of Nursing', ['Columbia'], 'MSN', 'New York, NY', 'https://www.nursing.columbia.edu', 'None listed (verify)', 3, 1, 'Verify current deadline on portal.'),
@@ -236,7 +236,7 @@ def seed_demo():
     pid = run("""INSERT INTO programs
         (school, program_type, location, url, deadline, status, priority, gpa, test_score, applied_date, decision_date, notes, created_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""", (
-        'University of Washington', 'BSN', 'Seattle, WA', 'https://www.washington.edu/nursing',
+        'University of Washington', 'BSN', 'Seattle, WA', 'https://nursing.uw.edu/',
         '2026-02-01', 'Not Started', 2, '3.82', '', '', '',
         'Competitive; strong science GPA helps.', t, t))[0]
     run('INSERT INTO requirements (program_id, label, category, status, grade, term, due_date, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',

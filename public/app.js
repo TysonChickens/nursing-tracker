@@ -796,8 +796,8 @@ function renderData() {
       <div class="sub" style="margin-bottom:10px;">Used by the “Auto-fill from school directory” search when adding a program. Built-in entries can be edited via the API; add your own below.</div>
       <div style="max-height:220px; overflow-y:auto; margin-bottom:14px;">${dirRows}</div>
       <form id="add-cat" class="form-grid">
-        <div class="field"><label>School name *</label><input name="name" required placeholder="e.g. Oregon State University College of Nursing"></div>
-        <div class="field"><label>Aliases (comma separated)</label><input name="aliases" placeholder="OSU, Oregon State"></div>
+        <div class="field"><label>School name *</label><input name="name" required placeholder="e.g. Ohio State University College of Nursing"></div>
+        <div class="field"><label>Aliases (comma separated)</label><input name="aliases" placeholder="OSU, Ohio State"></div>
         <div class="field"><label>Program types</label><input name="program_types" placeholder="BSN / ABSN"></div>
         <div class="field"><label>Location</label><input name="location" placeholder="Corvallis, OR"></div>
         <div class="field"><label>Portal URL</label><input name="url" type="url" placeholder="https://…"></div>
