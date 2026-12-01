@@ -29,7 +29,46 @@ with open(os.path.join(docs, 'seed-data.js'), 'w') as f:
     f.write('window.NT_SEED = ' + json.dumps(seed) + ';\n')
 
 shutil.copy(os.path.join(ROOT, 'public', 'styles.css'), os.path.join(docs, 'styles.css'))
-shutil.copy(os.path.join(ROOT, 'public', 'app.js'), os.path.join(docs, 'app.js'))
 
-print('generated docs/: seed-data.js (%d catalog, %d programs), styles.css, app.js' % (
+app_src = open(os.path.join(ROOT, 'public', 'app.js')).read()
+old_api = """async function api(path, opts = {}) {
+  const { method = 'GET', body, raw, headers = {} } = opts;
+  const init = { method, headers: { ...headers } };
+  if (raw !== undefined) init.body = raw;
+  else if (body !== undefined) {
+    init.headers['Content-Type'] = 'application/json';
+    init.body = JSON.stringify(body);
+  }
+  const res = await fetch(path, init);
+  if (!res.ok) {
+    let msg = `${res.status} ${res.statusText}`;
+    try { msg = (await res.json()).error || msg; } catch { /* keep */ }
+    throw new Error(msg);
+  }
+  const ct = res.headers.get('content-type') || '';
+  return ct.includes('json') ? res.json() : res;
+}"""
+new_api = """async function api(path, opts = {}) {
+  const { method = 'GET', body, raw, headers = {} } = opts;
+  try {
+    return window.LocalAPI.handle(method, path, body, raw, headers);
+  } catch (e) {
+    throw new Error(e.message || String(e));
+  }
+}
+
+document.addEventListener('click', (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="/api/documents/"]');
+  if (!a || !a.getAttribute('href').endsWith('/file')) return;
+  e.preventDefault();
+  const id = Number(a.getAttribute('href').split('/')[3]);
+  window.LocalAPI.downloadFile(id, a.textContent);
+});"""
+if old_api not in app_src:
+    raise SystemExit('api() block not found in public/app.js — update make_static.py patch')
+app_src = app_src.replace(old_api, new_api)
+with open(os.path.join(docs, 'app.js'), 'w') as f:
+    f.write(app_src)
+
+print('generated docs/: seed-data.js (%d catalog, %d programs), styles.css, app.js (patched)' % (
     len(seed['school_catalog']), len(seed['programs'])))
