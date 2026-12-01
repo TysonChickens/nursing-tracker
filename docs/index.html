@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NurseTrack — Nursing School Application Tracker</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">🩺</span><span class="brand-name">NurseTrack</span><span class="brand-tag">nursing school applications · static edition (data stays in your browser)</span></div>
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="programs">Programs</button>
+    <button class="tab" data-tab="documents">Documents</button>
+    <button class="tab" data-tab="calendar">Calendar</button>
+    <button class="tab" data-tab="data">Data</button>
+  </nav>
+</header>
+<main id="main"></main>
+<div id="modal-root" class="modal-root hidden">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast-root"></div>
+<script src="seed-data.js"></script>
+<script src="local-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
