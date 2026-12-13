@@ -67,7 +67,7 @@ To publish on GitHub Pages:
 
 1. Push this repo to GitHub
 2. Repo → **Settings → Pages → Source: Deploy from a branch → Branch: `main` (or your default), Folder: `/docs`** → Save
-3. Your app goes live at `https://<you>.github.io/<repo>/`
+3. Your app goes live at **https://tysonchickens.github.io/nursing-tracker/**
 
 Regenerate `docs/` after changing the server app with: `python3 tools/make_static.py`
 
